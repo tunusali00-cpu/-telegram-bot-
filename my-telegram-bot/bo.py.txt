@@ -1,0 +1,18 @@
+import os
+from telegram import Update
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+
+# টোকেন পরে রেলওয়ে থেকে নেওয়া হবে
+BOT_TOKEN = os.environ.get("8657299462:AAEzuEKwZpgrVuqfBftayqWvoKWUyvruiMA")
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text('হ্যালো! বট চালু আছে!')
+
+if __name__ == '__main__':
+    if not BOT_TOKEN:
+        print("ত্রুটি: BOT_TOKEN সেট করা হয়নি")
+        exit(1)
+    app = ApplicationBuilder().token(BOT_TOKEN).build()
+    app.add_handler(CommandHandler('start', start))
+    print("বট কাজ করছে...")
+    app.run_polling()
